@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이주경 | AI Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .gradient-bg { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="text-xl font-bold text-gray-900">LEE JOO KYOUNG</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-primary transition">홈</a>
+                    <a href="#skills" class="text-gray-600 hover:text-primary transition">핵심 역량</a>
+                    <a href="#experience" class="text-gray-600 hover:text-primary transition">경력</a>
+                    <a href="#education" class="text-gray-600 hover:text-primary transition">학력</a>
+                    <a href="#projects" class="text-gray-600 hover:text-primary transition">프로젝트</a>
+                    <a href="#contact" class="text-gray-600 hover:text-primary transition">연락처</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 py-3 space-y-2">
+                <a href="#home" class="block py-2 text-gray-600">홈</a>
+                <a href="#skills" class="block py-2 text-gray-600">핵심 역량</a>
+                <a href="#experience" class="block py-2 text-gray-600">경력</a>
+                <a href="#education" class="block py-2 text-gray-600">학력</a>
+                <a href="#projects" class="block py-2 text-gray-600">프로젝트</a>
+                <a href="#contact" class="block py-2 text-gray-600">연락처</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg min-h-screen flex items-center pt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-6">
+                        AI Engineer
+                    </span>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-4">
+                        이주경
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-2">LEE JOO KYOUNG</p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        3D Human Pose Estimation & Action Quality Assessment 전문<br>
+                        현장에서 검증받는 AI 솔루션을 개발합니다.
+                    </p>
+                    <!-- Research Interests -->
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full"># 3D Human Pose Estimation</span>
+                        <span class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full"># 3D Action Quality Assessments</span>
+                        <span class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full"># Cycle Learning</span>
+                        <span class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full"># LLM/VLM</span>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="inline-flex items-center px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-secondary transition">
+                            프로젝트 보기
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg font-medium hover:border-primary hover:text-primary transition">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            연락하기
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden md:flex justify-center">
+                    <div class="w-80 h-80 rounded-full overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="image/profile.png" alt="이주경 프로필" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Skills</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    AI/ML 개발에 필요한 기술 스택
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Languages -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <span class="w-3 h-3 bg-primary rounded-full mr-2"></span>
+                        Languages
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">Python</span>
+                    </div>
+                </div>
+                <!-- AI/ML Frameworks -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <span class="w-3 h-3 bg-green-500 rounded-full mr-2"></span>
+                        AI/ML Frameworks
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">PyTorch</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">TensorFlow</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">OpenCV</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">Metrabs</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">OpenSim</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">Mediapipe</span>
+                    </div>
+                </div>
+                <!-- MLOps Tools -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <span class="w-3 h-3 bg-purple-500 rounded-full mr-2"></span>
+                        MLOps Tools
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">FastAPI</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">Streamlit</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">Dash</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">Docker</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">Android Studio</span>
+                    </div>
+                </div>
+                <!-- Tools -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <span class="w-3 h-3 bg-orange-500 rounded-full mr-2"></span>
+                        Tools
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">Git</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">Linux</span>
+                        <span class="px-3 py-1 bg-white text-gray-700 text-sm rounded-full shadow-sm">Notion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Career</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    다양한 조직에서의 경험을 통해 축적한 기술 전문성
+                </p>
+            </div>
+            <div class="space-y-6">
+                <!-- Career 1 -->
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-40 flex-shrink-0">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">2025.09 ~ Present</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-bold text-gray-900">베이글랩스(Bagel Labs) 스타트업 SW 개발팀</h3>
+                            <p class="text-gray-600">AI 연구원</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Career 2 -->
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-40 flex-shrink-0">
+                            <span class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full">2023.09 ~ 2025.08</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-bold text-gray-900">베이글랩스(Bagel Labs) 스타트업 SW 개발팀</h3>
+                            <p class="text-gray-600">AI 산학 연구원</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Career 3 -->
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-40 flex-shrink-0">
+                            <span class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full">2023.09 ~ 2025.08</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-bold text-gray-900">한양대학교 Spatial AI Lab</h3>
+                            <p class="text-gray-600">석사 연구원</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Career 4 -->
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-40 flex-shrink-0">
+                            <span class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full">2022.06 ~ 2022.12</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-bold text-gray-900">잉클(INGKLE) 스타트업 AI 연구팀</h3>
+                            <p class="text-gray-600">인턴</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Education</h2>
+            </div>
+            <div class="space-y-6">
+                <!-- Education 1 -->
+                <div class="bg-gray-50 rounded-2xl p-6 card-hover">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-40 flex-shrink-0">
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary text-sm rounded-full">2023.09 ~ 2025.08</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-bold text-gray-900">한양대학교 대학원 융합전자공학과 <span class="text-gray-500 font-normal text-base">(지도교수: 홍제형)</span></h3>
+                            <p class="text-gray-600">졸업 (GPA: 4.25/4.5)</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Education 2 -->
+                <div class="bg-gray-50 rounded-2xl p-6 card-hover">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-40 flex-shrink-0">
+                            <span class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full">2020.03 ~ 2023.08</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-bold text-gray-900">한양대학교 수학과</h3>
+                            <p class="text-gray-600">졸업 (GPA: 3.46/4.5)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Highlight Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Research Highlight</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Spatial AI Lab 연구원</h3>
+                    <p class="text-gray-600 text-sm">한양대학교 (지도교수: 홍제형)</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">IPIU 논문 발표</h3>
+                    <p class="text-gray-600 text-sm">Workshop on Image Processing and Image Understanding, 제 1저자</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-hover">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">산학 협력 연구</h3>
+                    <p class="text-gray-600 text-sm">스타트업 베이글랩스 협업 연구 진행 및 전액 장학금</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">프로젝트 포트폴리오</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    현장에서 검증받는 AI 솔루션 개발 경험
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="image/realtime3d.png" alt="실시간 3D 자세 평가 시스템" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">헬스케어 AI</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4 mb-3">실시간 3D 자세 평가 시스템</h3>
+                        <p class="text-gray-600 mb-4">
+                            모바일 온디바이스 환경에서 40여 종 운동 동작을 실시간으로 평가하는 경량화 알고리즘 개발. 
+                            ROM 기반 자동 임계값 설정으로 딥러닝 연산 부하 최소화.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded">3D Pose</span>
+                            <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded">On-device</span>
+                            <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded">Real-time</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="image/smar_factory.png" alt="다중 객체 추적 및 동선 분석" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <span class="px-3 py-1 bg-teal-100 text-teal-700 text-sm rounded-full">스마트 팩토리</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4 mb-3">다중 객체 추적 및 동선 분석</h3>
+                        <p class="text-gray-600 mb-4">
+                            CCTV 영상에서 작업자 동선 분석을 위한 2D→3D 좌표 변환 파이프라인 구축. 
+                            공간별 이용량 트래킹 시스템 개발.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded">Object Tracking</span>
+                            <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded">Coordinate Mapping</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="image/3dactionassessment.png" alt="3D Action Quality Assessment" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-8">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 text-sm rounded-full">연구</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4 mb-3">3D Action Quality Assessment</h3>
+                        <p class="text-gray-600 mb-4">
+                            Query-Exemplar 비교 학습으로 미세한 자세 오류 탐지. 
+                            "왜 틀렸는가"를 학습하는 고차원 파이프라인 설계.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded">AQA</span>
+                            <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded">Contrastive Learning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="image/motion_generation.png" alt="합성 데이터 생성 파이프라인" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <span class="px-3 py-1 bg-orange-100 text-orange-700 text-sm rounded-full">데이터 생성</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4 mb-3">합성 데이터 생성 파이프라인</h3>
+                        <p class="text-gray-600 mb-4">
+                            텍스트 기반 3D 모션 생성 AI(COMO)로 비정상 자세 데이터 합성. 
+                            Beta Distribution 적용으로 기존 도메인 적응.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded">Generative AI</span>
+                            <span class="px-2 py-1 bg-gray-200 text-gray-700 text-xs rounded">Data Augmentation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Contact</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    AI 비전 기술과 현장 적용 경험으로 실질적인 가치를 만들어드립니다.
+                </p>
+            </div>
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white rounded-2xl p-8 shadow-sm">
+                    <div class="space-y-6">
+                        <!-- Email -->
+                        <a href="mailto:jkdl12@hanyang.ac.kr" class="flex items-center p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900">이메일</p>
+                                <p class="text-gray-600">jkdl12@hanyang.ac.kr</p>
+                            </div>
+                        </a>
+                        <!-- Phone -->
+                        <div class="flex items-center p-4 bg-gray-50 rounded-xl">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900">전화</p>
+                                <p class="text-gray-600">010-7515-5883</p>
+                            </div>
+                        </div>
+                        <!-- GitHub -->
+                        <a href="https://github.com/ijugyeong" target="_blank" class="flex items-center p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition">
+                            <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-gray-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-gray-900">GitHub</p>
+                                <p class="text-gray-600">github.com/ijugyeong</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-2">이주경 (LEE JOO KYOUNG)</h3>
+                    <p class="text-gray-400">AI Engineer | 3D Pose Estimation Specialist</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://github.com/ijugyeong" target="_blank" class="text-gray-400 hover:text-white transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:jkdl12@hanyang.ac.kr" class="text-gray-400 hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 이주경. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

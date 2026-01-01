@@ -1,0 +1,9 @@
+# 큰 파일들 제외 (GitHub Pages 배포에 불필요)
+*.pdf
+*.pptx
+*.docx
+*.mov
+
+# macOS
+.DS_Store
+
